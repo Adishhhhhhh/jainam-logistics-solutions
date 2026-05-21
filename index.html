@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="B2B logistics company in Navi Mumbai. Road freight, air cargo, sea freight via JNPT, and customs clearance. One account manager. Fixed pricing. 14,200+ shipments delivered.">
+  <title>Jainam Logistic Solutions — Road, Air &amp; Sea Freight from Mumbai | Thane | JNPT</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            body: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ── COLOR SYSTEM (OKLCH) ─────────────────────────────────────── */
+    :root {
+      --white:          oklch(99.5% 0.003 232);
+      --surface-alt:    oklch(96%   0.012 232);
+      --blue-muted:     oklch(89%   0.05  232);
+      --jainam-blue:    oklch(56%   0.17  232);
+      --blue-deep:      oklch(44%   0.16  232);
+      --blue-dark:      oklch(26%   0.14  235);
+      --blue-dark-bg:   oklch(18%   0.10  235);
+      --text-secondary: oklch(45%   0.08  235);
+      --text-muted:     oklch(62%   0.05  232);
+    }
+
+    /* ── BASE ────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--white);
+      color: var(--blue-dark);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    *:focus-visible { outline: 2px solid var(--jainam-blue); outline-offset: 3px; }
+
+    /* ── COLOR UTILITIES ─────────────────────────────────────────── */
+    .bg-white-base   { background-color: var(--white); }
+    .bg-surface-alt  { background-color: var(--surface-alt); }
+    .bg-jainam-blue  { background-color: var(--jainam-blue); }
+    .bg-dark-blue    { background-color: var(--blue-dark-bg); }
+    .text-jb         { color: var(--jainam-blue); }
+    .text-jdk        { color: var(--blue-dark); }
+    .text-jts        { color: var(--text-secondary); }
+    .text-jtm        { color: var(--text-muted); }
+    .border-jbm      { border-color: var(--blue-muted); }
+    .border-jb       { border-color: var(--jainam-blue); }
+
+    /* ── SECTION LABEL ───────────────────────────────────────────── */
+    .section-label {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--jainam-blue);
+    }
+
+    /* ── REVEAL ANIMATION ────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 280ms ease-out, transform 280ms ease-out;
+    }
+    .reveal.visible      { opacity: 1; transform: translateY(0); }
+    .reveal.d1           { transition-delay: 80ms; }
+    .reveal.d2           { transition-delay: 160ms; }
+    .reveal.d3           { transition-delay: 240ms; }
+    .reveal.d4           { transition-delay: 320ms; }
+    .reveal.d5           { transition-delay: 400ms; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ── NAV ─────────────────────────────────────────────────────── */
+    #main-nav {
+      background-color: var(--white);
+      transition: box-shadow 220ms ease;
+    }
+    #main-nav.scrolled {
+      box-shadow: 0 1px 0 var(--blue-muted), 0 6px 28px oklch(56% 0.17 232 / 0.07);
+    }
+    .nav-link {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      position: relative;
+      transition: color 150ms ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 2px;
+      background: var(--jainam-blue);
+      transition: width 200ms ease;
+    }
+    .nav-link:hover { color: var(--blue-dark); }
+    .nav-link:hover::after { width: 100%; }
+
+    /* hamburger */
+    .hbar {
+      display: block; width: 22px; height: 2px;
+      background: var(--blue-dark);
+      transition: transform 200ms ease, opacity 200ms ease;
+    }
+    #hamburger.open .hbar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    #hamburger.open .hbar:nth-child(2) { opacity: 0; }
+    #hamburger.open .hbar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    /* ── MOBILE MENU ─────────────────────────────────────────────── */
+    #mobile-menu {
+      display: none; position: fixed; inset: 0;
+      background: var(--white); z-index: 100;
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 2rem;
+    }
+    #mobile-menu.open { display: flex; }
+
+    /* ── BUTTONS ─────────────────────────────────────────────────── */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--jainam-blue); color: #fff;
+      font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 0.95rem;
+      padding: 0.875rem 1.75rem; border-radius: 9999px;
+      border: 2px solid var(--jainam-blue);
+      text-decoration: none; cursor: pointer; white-space: nowrap;
+      transition: background-color 150ms ease, box-shadow 150ms ease, transform 80ms ease;
+    }
+    .btn-primary:hover  { background: var(--blue-deep); border-color: var(--blue-deep); box-shadow: 0 4px 18px oklch(56% 0.17 232 / 0.32); }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: transparent; color: var(--jainam-blue);
+      font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 0.95rem;
+      padding: 0.875rem 1.75rem; border-radius: 9999px;
+      border: 2px solid var(--jainam-blue);
+      text-decoration: none; cursor: pointer; white-space: nowrap;
+      transition: background-color 150ms ease, transform 80ms ease;
+    }
+    .btn-secondary:hover  { background: var(--surface-alt); }
+    .btn-secondary:active { transform: scale(0.97); }
+
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      background: var(--jainam-blue); color: #fff;
+      font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 0.85rem;
+      padding: 0.5rem 1.25rem; border-radius: 9999px;
+      text-decoration: none; white-space: nowrap;
+      transition: background-color 150ms ease, transform 80ms ease;
+    }
+    .nav-cta:hover  { background: var(--blue-deep); }
+    .nav-cta:active { transform: scale(0.97); }
+
+    /* ── HERO DOT GRID ───────────────────────────────────────────── */
+    .hero-dots {
+      background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='1.2' fill='%231a82c4' fill-opacity='.07'/%3E%3C/svg%3E");
+    }
+
+    /* ── ASCII VEHICLES ──────────────────────────────────────────── */
+    .ascii-v {
+      position: absolute;
+      font-family: 'Courier New', Courier, monospace;
+      color: var(--blue-deep);
+      opacity: 0.55;
+      white-space: pre;
+      pointer-events: none;
+      user-select: none;
+      line-height: 1.35;
+      z-index: 0;
+    }
+    .ascii-truck-hero { font-size: 0.8rem;  bottom: 9%; animation: drive 54s linear infinite; }
+    .ascii-truck-card { font-size: 0.6rem;  bottom: 6%; animation: drive 38s linear infinite 2s; }
+    .ascii-ship-card  { font-size: 0.6rem;  bottom: 5%; animation: drive 72s linear infinite; }
+    .ascii-plane-card { font-size: 0.6rem;  top: 10%;  animation: fly   26s linear infinite 1s; }
+    .ascii-truck-proc { font-size: 0.72rem; bottom: 5%; animation: drive 60s linear infinite; }
+
+    @keyframes drive {
+      from { transform: translateX(110vw); }
+      to   { transform: translateX(-110vw); }
+    }
+    @keyframes fly {
+      from { transform: translateX(110vw) translateY(0px); }
+      to   { transform: translateX(-110vw) translateY(-18px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ascii-v { animation: none !important; opacity: 0.45; }
+    }
+    @media (max-width: 640px) {
+      .ascii-truck-card, .ascii-ship-card, .ascii-plane-card { display: none; }
+      .ascii-truck-hero { font-size: 0.5rem; }
+    }
+
+    /* ── HERO WATERMARK ANIMATION ───────────────────────────────── */
+    .hero-watermark {
+      opacity: 0;
+      animation: heroWatermarkReveal 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
+    }
+    @keyframes heroWatermarkReveal {
+      from { opacity: 0;    transform: translateY(-46%) scale(0.93); }
+      to   { opacity: 0.10; transform: translateY(-50%) scale(1.0);  }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-watermark { animation: none; opacity: 0.08; transform: translateY(-50%); }
+    }
+
+    /* ── TREE TRAIL (fixed background tree, post-hero) ──────────── */
+    #tree-trail {
+      position: fixed;
+      right: -6%;
+      top: 0;
+      bottom: 0;
+      width: 52%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+    #tree-trail-move {
+      position: absolute;
+      inset: 0;
+      will-change: transform;
+    }
+    #tree-trail-img {
+      position: absolute;
+      top: 8%;
+      left: 0;
+      width: 100%;
+      mix-blend-mode: multiply;
+      transform-origin: 50% 35%;
+      animation: treeBreathe 10s ease-in-out infinite;
+    }
+    @keyframes treeBreathe {
+      0%, 100% { transform: scale(1.00) rotate(0deg);   filter: brightness(0.97); }
+      35%       { transform: scale(1.028) rotate(0.6deg); filter: brightness(1.04); }
+      70%       { transform: scale(0.997) rotate(-0.4deg); filter: brightness(0.98); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #tree-trail-img { animation: none; }
+    }
+
+    /* ── SERVICE BLOCKS ──────────────────────────────────────────── */
+    .svc-block {
+      position: relative; overflow: hidden;
+      padding: 1.75rem 1.5rem 1.75rem 1.75rem;
+      border-left: 2px solid var(--blue-muted);
+      border-bottom: 1px solid var(--blue-muted);
+      transition: border-left-color 200ms ease, background-color 200ms ease;
+    }
+    .svc-block:hover { border-left-color: var(--jainam-blue); background-color: oklch(97.5% 0.014 232); }
+    .svc-num {
+      position: absolute; top: 0.5rem; right: 1rem;
+      font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 4.5rem;
+      color: var(--jainam-blue); opacity: 0.07; line-height: 1;
+      pointer-events: none; user-select: none; z-index: 0;
+    }
+    .svc-content { position: relative; z-index: 1; }
+
+    /* ── DIFFERENTIATOR ITEMS ────────────────────────────────────── */
+    .diff-item {
+      position: relative;
+      padding: 2rem 0 2rem 4.5rem;
+      border-bottom: 1px solid var(--blue-muted);
+    }
+    .diff-item:last-child { border-bottom: none; }
+    .diff-n {
+      position: absolute; left: 0; top: 1.75rem;
+      font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 3.5rem;
+      color: var(--jainam-blue); opacity: 0.11; line-height: 1;
+      pointer-events: none; user-select: none;
+    }
+    @media (max-width: 640px) {
+      .diff-item { padding: 1.5rem 0; }
+      .diff-n { position: static; display: block; font-size: 2rem; margin-bottom: 0.25rem; }
+    }
+
+    /* ── INDUSTRY CARDS ──────────────────────────────────────────── */
+    .ind-card {
+      background: var(--white);
+      border-left: 4px solid var(--jainam-blue);
+      border-radius: 0 0.625rem 0.625rem 0;
+      padding: 1.5rem;
+      transition: box-shadow 200ms ease, transform 200ms ease;
+    }
+    .ind-card:hover { box-shadow: 0 6px 24px oklch(56% 0.17 232 / 0.13); transform: translateY(-2px); }
+
+    /* ── PROCESS STEPS ───────────────────────────────────────────── */
+    .proc-step { border-top: 2px solid var(--blue-muted); padding-top: 1.5rem; }
+
+    /* ── TESTIMONIALS ────────────────────────────────────────────── */
+    .testi-quote { position: relative; padding-top: 1rem; }
+    .testi-quote::before {
+      content: '\201C';
+      position: absolute; top: -2rem; left: -0.75rem;
+      font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 7rem;
+      color: var(--jainam-blue); opacity: 0.07; line-height: 1;
+      pointer-events: none; user-select: none;
+    }
+
+    /* ── FAQ ─────────────────────────────────────────────────────── */
+    .faq-item { border-bottom: 1px solid var(--blue-muted); }
+    .faq-q {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 1rem; padding: 1.25rem 0; cursor: pointer; user-select: none;
+    }
+    .faq-q:hover .faq-qt { color: var(--jainam-blue); }
+    .faq-qt {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500;
+      font-size: 0.9375rem; color: var(--blue-dark);
+      transition: color 150ms ease; flex: 1;
+    }
+    .faq-ic {
+      flex-shrink: 0; width: 1.5rem; height: 1.5rem;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--jainam-blue); font-size: 1.4rem; font-weight: 300;
+      line-height: 1; transition: transform 250ms ease-out;
+    }
+    .faq-item.open .faq-ic { transform: rotate(45deg); }
+    .faq-ans-wrap {
+      display: grid; grid-template-rows: 0fr;
+      transition: grid-template-rows 260ms ease-out;
+    }
+    .faq-item.open .faq-ans-wrap { grid-template-rows: 1fr; }
+    .faq-ans-inner { overflow: hidden; min-height: 0; }
+    .faq-ans {
+      padding-bottom: 1.25rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9375rem; line-height: 1.72;
+      color: var(--text-secondary);
+    }
+
+    /* ── FORM ────────────────────────────────────────────────────── */
+    .form-label {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.8125rem; font-weight: 500;
+      color: oklch(78% 0.04 232); margin-bottom: 0.375rem;
+    }
+    .form-input {
+      width: 100%;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid oklch(32% 0.10 235);
+      border-radius: 0.5rem;
+      padding: 0.75rem 1rem;
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.9375rem;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+      outline: none;
+      -webkit-appearance: none; appearance: none;
+    }
+    .form-input::placeholder { color: oklch(58% 0.05 232); }
+    .form-input:focus { border-color: var(--jainam-blue); box-shadow: 0 0 0 3px oklch(56% 0.17 232 / 0.22); }
+    .form-input option { background: #0d2240; color: #fff; }
+
+    /* ── WHATSAPP PULSE ──────────────────────────────────────────── */
+    @keyframes wapulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(37,211,102,0.38); }
+      50%      { box-shadow: 0 0 0 9px rgba(37,211,102,0); }
+    }
+    .wa-pulse { animation: wapulse 5s ease-in-out infinite; }
+
+    /* ── ARROW LINK ──────────────────────────────────────────────── */
+    .arrow-link {
+      display: inline-flex; align-items: center; gap: 0.375rem;
+      color: var(--jainam-blue); text-decoration: none;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500; font-size: 0.875rem;
+      transition: gap 200ms ease;
+    }
+    .arrow-link:hover { gap: 0.65rem; }
+
+    /* ── STAT NUMBER ─────────────────────────────────────────────── */
+    .stat-n {
+      font-family: 'Outfit', sans-serif; font-weight: 800;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--jainam-blue); font-variant-numeric: tabular-nums;
+      line-height: 1.05; display: block;
+    }
+    .stat-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-muted); display: block; margin-top: 0.25rem;
+    }
+
+    /* ── FORM SUCCESS ────────────────────────────────────────────── */
+    #form-success {
+      display: none;
+      padding: 2.5rem; text-align: center;
+      background: oklch(22% 0.12 235); border-radius: 0.75rem;
+      border: 1px solid oklch(34% 0.12 235);
+    }
+
+    /* ── SECTION HELPERS ─────────────────────────────────────────── */
+    .section-py { padding-top: 5rem; padding-bottom: 5rem; }
+    @media (min-width: 768px) {
+      .section-py { padding-top: 7rem; padding-bottom: 7rem; }
+    }
+    .section-inner { max-width: 72rem; margin-left: auto; margin-right: auto; padding-left: 1.5rem; padding-right: 1.5rem; }
+    @media (min-width: 768px) {
+      .section-inner { padding-left: 2rem; padding-right: 2rem; }
+    }
+    @media (min-width: 1024px) {
+      .section-inner { padding-left: 3rem; padding-right: 3rem; }
+    }
+    .prose-col { max-width: 42rem; }
+    .h2-display {
+      font-family: 'Outfit', sans-serif; font-weight: 800; line-height: 1.1;
+      letter-spacing: -0.02em; color: var(--blue-dark);
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+    }
+    .h3-display {
+      font-family: 'Outfit', sans-serif; font-weight: 700; line-height: 1.2;
+      color: var(--blue-dark); font-size: clamp(1.1rem, 2vw, 1.35rem);
+    }
+    .lead-p {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1rem, 1.5vw, 1.125rem); line-height: 1.7;
+      color: var(--text-secondary);
+    }
+    .body-p {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9375rem; line-height: 1.72;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+
+<body class="bg-white-base">
+
+  <!-- ═══════════════ NAV ═══════════════ -->
+  <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50">
+    <div class="section-inner flex items-center justify-between h-16">
+      <a href="/" aria-label="Jainam Logistic Solutions — Home">
+        <img src="Screenshot 2026-05-21 131753.png" alt="Jainam Logistic Solutions" style="height:44px;mix-blend-mode:multiply;" loading="eager">
+      </a>
+      <div class="hidden md:flex items-center gap-7">
+        <a href="#services"    class="nav-link">Services</a>
+        <a href="#industries"  class="nav-link">Industries</a>
+        <a href="#about"       class="nav-link">About Us</a>
+        <a href="case-studies.html" class="nav-link">Case Studies</a>
+        <a href="#contact"     class="nav-link">Contact</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="nav-cta hidden md:inline-flex">Get a Quote →</a>
+        <button id="hamburger" class="md:hidden flex flex-col gap-[6px] p-1.5" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="hbar"></span>
+          <span class="hbar"></span>
+          <span class="hbar"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site navigation">
+    <button id="mobile-close" class="absolute top-5 right-6" aria-label="Close menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--blue-dark)"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <a href="#services"   class="mobile-nav-link" style="font-family:'Outfit',sans-serif;font-size:1.75rem;font-weight:700;color:var(--blue-dark);text-decoration:none;" onclick="closeMenu()">Services</a>
+    <a href="#industries" class="mobile-nav-link" style="font-family:'Outfit',sans-serif;font-size:1.75rem;font-weight:700;color:var(--blue-dark);text-decoration:none;" onclick="closeMenu()">Industries</a>
+    <a href="#about"      class="mobile-nav-link" style="font-family:'Outfit',sans-serif;font-size:1.75rem;font-weight:700;color:var(--blue-dark);text-decoration:none;" onclick="closeMenu()">About Us</a>
+    <a href="#contact"    class="mobile-nav-link" style="font-family:'Outfit',sans-serif;font-size:1.75rem;font-weight:700;color:var(--blue-dark);text-decoration:none;" onclick="closeMenu()">Contact</a>
+    <a href="#contact" class="btn-primary mt-2" onclick="closeMenu()">Get a Quote →</a>
+  </div>
+
+
+  <!-- ═══════════════ TREE TRAIL (fixed, post-hero parallax) ═══════════════ -->
+  <div id="tree-trail" aria-hidden="true">
+    <div id="tree-trail-move">
+      <img id="tree-trail-img" src="Screenshot 2026-05-21 131753.png" alt="">
+    </div>
+  </div>
+
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section id="hero-section" class="relative min-h-[100dvh] flex items-center hero-dots overflow-hidden bg-white-base pt-16">
+
+    <!-- Tree watermark -->
+    <img src="Screenshot 2026-05-21 131753.png" alt="" aria-hidden="true" class="hero-watermark"
+         style="position:absolute;right:-4%;top:50%;width:48%;pointer-events:none;z-index:0;mix-blend-mode:multiply;user-select:none;">
+
+    <!-- ASCII Truck -->
+    <pre class="ascii-v ascii-truck-hero" aria-hidden="true">         ________  ________________________________________
+    _____|        ||                                        |
+   |     | JAINAM ||     LOGISTIC SOLUTIONS                 |
+   |_____|________|'________________________________________|
+    (O)  (O)                                      (O)  (O)</pre>
+
+    <div class="relative z-10 py-16 md:py-24" style="width:100%;padding-left:clamp(2rem,6vw,5.5rem);padding-right:2rem;">
+      <div class="prose-col" style="max-width:640px;">
+        <span class="section-label reveal mb-5">Mumbai · Thane · Bhiwandi · JNPT · Pan-India</span>
+        <h1 class="reveal d1" style="font-family:'Outfit',sans-serif;font-weight:800;line-height:1.05;letter-spacing:-0.025em;margin-top:1.25rem;">
+          <span class="block" style="font-size:clamp(2.4rem,5.5vw,4.1rem);color:var(--blue-dark);">Your cargo moves.</span>
+          <span class="block" style="font-size:clamp(2.4rem,5.5vw,4.1rem);color:var(--blue-dark);margin-top:0.12em;">Your calls get answered.</span>
+          <span class="block" style="font-size:clamp(2.4rem,5.5vw,4.1rem);color:var(--jainam-blue);margin-top:0.12em;">No exceptions.</span>
+        </h1>
+        <p class="lead-p reveal d2" style="margin-top:1.75rem;max-width:540px;">
+          Road, air, and sea freight across India — handled by one dedicated contact who owns your shipment from the moment we pick it up to the moment it is delivered.
+        </p>
+        <div class="flex flex-wrap gap-4 reveal d3" style="margin-top:2.25rem;">
+          <a href="#contact" class="btn-primary">Get a Quote in 2 Hours →</a>
+          <a href="https://wa.me/918043824063" target="_blank" rel="noopener" class="btn-secondary wa-pulse">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+            WhatsApp Us Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════ TRUST BAR ═══════════════ -->
+  <section class="bg-surface-alt">
+    <div class="section-inner py-10">
+      <div id="trust-bar" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 text-center reveal">
+        <div>
+          <span class="stat-n" data-target="14200" data-suffix="+" data-type="int">14,200+</span>
+          <span class="stat-label">Shipments Delivered</span>
+        </div>
+        <div>
+          <span class="stat-n" data-target="5" data-suffix="+" data-type="int">5+</span>
+          <span class="stat-label">Years Operating</span>
+        </div>
+        <div>
+          <span class="stat-n" data-target="8" data-suffix="" data-type="int">8</span>
+          <span class="stat-label">Industries Served</span>
+        </div>
+        <div>
+          <span class="stat-n" style="font-size:clamp(1.1rem,2.5vw,1.6rem);">Road · Air · Sea</span>
+          <span class="stat-label">Modes Available</span>
+        </div>
+        <div>
+          <span class="stat-n" style="font-size:clamp(1rem,2vw,1.4rem);">GST Registered</span>
+          <span class="stat-label">CIN Verified</span>
+        </div>
+      </div>
+      <p class="font-mono text-center reveal" style="font-size:0.72rem;color:var(--text-muted);margin-top:1.5rem;letter-spacing:0.04em;">
+        Registered company · CBD Belapur, Navi Mumbai · GST: 27AAECJ8280C1ZJ · CIN: U60220MH2020PTC340562
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════ THE PROBLEM ═══════════════ -->
+  <section class="bg-white-base section-py">
+    <div class="section-inner">
+      <div class="prose-col">
+        <span class="section-label reveal">If this sounds familiar, you are in the right place</span>
+        <h2 class="h2-display reveal d1" style="margin-top:1rem;">
+          You're not looking for a logistics company. You're looking for one that doesn't let you down.
+        </h2>
+        <p class="lead-p reveal d2" style="margin-top:1.5rem;">
+          Most businesses in Maharashtra aren't switching logistics vendors because they found someone better. They're switching because their current vendor failed them — and when they called to find out why, nobody picked up.
+        </p>
+
+        <div class="reveal d3" style="margin-top:2.75rem;display:flex;flex-direction:column;gap:2.25rem;">
+          <div>
+            <p style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.9375rem;color:var(--blue-dark);margin-bottom:0.5rem;">The truck that disappeared.</p>
+            <p class="body-p">You dispatched cargo on Monday morning. It is Thursday afternoon. The driver is not picking up. The logistics company's customer care goes to voicemail. Your client is calling you for an update and you have nothing to tell them. This is not a bad day. For most businesses shipping in India, this is routine.</p>
+          </div>
+          <div>
+            <p style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.9375rem;color:var(--blue-dark);margin-bottom:0.5rem;">The bill that didn't match the quote.</p>
+            <p class="body-p">They told you ₹11 per kg before pickup. The invoice says ₹16. Fuel surcharge. Handling levy. Toll adjustment. None of it was mentioned when you agreed to the booking. You pay it, because what else are you going to do? And you quietly start looking for someone else.</p>
+          </div>
+          <div>
+            <p style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.9375rem;color:var(--blue-dark);margin-bottom:0.5rem;">The documentation error that cost you ₹2 lakh.</p>
+            <p class="body-p">Wrong HS code on the shipping bill. Container held at JNPT. Demurrage ticking for 11 days. Your forwarder says it's the port's problem. The port says it's your forwarder's problem. Your overseas buyer is threatening to cancel. And you are in the middle, absorbing a cost that should never have happened.</p>
+          </div>
+        </div>
+
+        <div class="reveal d4" style="margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--blue-muted);">
+          <p class="body-p">These are not edge cases. They are the standard experience of businesses shipping in India — and they happen because too many logistics companies treat accountability as optional.</p>
+          <p style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:1rem;color:var(--jainam-blue);margin-top:1rem;line-height:1.6;">We built Jainam to be different. Not in our branding. In what actually happens when something goes wrong.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════ SERVICES ═══════════════ -->
+  <section id="services" class="bg-surface-alt section-py">
+    <div class="section-inner">
+      <span class="section-label reveal">What we move and how</span>
+      <h2 class="h2-display reveal d1" style="margin-top:1rem;max-width:36rem;">
+        Road, air, sea — one company, one account manager, no hand-offs.
+      </h2>
+      <p class="lead-p reveal d2" style="margin-top:1.25rem;max-width:38rem;">
+        Whether your cargo is moving across Maharashtra by truck, leaving Mumbai Airport tonight, or sailing from JNPT next week — your account manager handles every mode from the same account. You make one call. We figure out the rest.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 reveal d3" style="margin-top:3rem;">
+
+        <!-- 01 Road Freight -->
+        <div class="svc-block" style="position:relative;overflow:hidden;">
+          <span class="svc-num">01</span>
+          <pre class="ascii-v ascii-truck-card" aria-hidden="true">   ____  _______________
+  |    ||               |
+  |____|'_______________|
+  (O)(O)          (O)(O)</pre>
+          <div class="svc-content">
+            <h3 class="h3-display">Road Freight</h3>
+            <p class="body-p" style="margin-top:0.75rem;">FTL and PTL surface transport across Maharashtra and pan-India. From MIDC pickups in Ambernath, Dombivli, and Taloja to deliveries in Delhi, Ahmedabad, Chennai, and everywhere between — our road freight runs on fixed, pre-agreed rates. The price we quote before pickup is the price on your invoice.</p>
+            <a href="road-freight.html" class="arrow-link" style="margin-top:1.25rem;display:inline-flex;">Road Freight details →</a>
+          </div>
+        </div>
+
+        <!-- 02 Air Cargo -->
+        <div class="svc-block" style="position:relative;overflow:hidden;">
+          <span class="svc-num">02</span>
+          <pre class="ascii-v ascii-plane-card" aria-hidden="true">     __|__
+ ---/     \---
+    \     /
+     \___/
+       |</pre>
+          <div class="svc-content">
+            <h3 class="h3-display">Air Cargo</h3>
+            <p class="body-p" style="margin-top:0.75rem;">Urgent and high-value shipments from Mumbai, same-day. When surface transit isn't fast enough, we arrange air cargo from Chhatrapati Shivaji Maharaj International Airport for domestic and international markets. Documentation handled end-to-end — airway bill, customs filing, and handover to airline.</p>
+            <a href="air-cargo.html" class="arrow-link" style="margin-top:1.25rem;display:inline-flex;">Air Cargo details →</a>
+          </div>
+        </div>
+
+        <!-- 03 Sea Freight -->
+        <div class="svc-block" style="position:relative;overflow:hidden;">
+          <span class="svc-num">03</span>
+          <pre class="ascii-v ascii-ship-card" aria-hidden="true">        | |
+    ____|_|____
+   |           |
+ __|___________|__
+/                 \
+~~~~~~~~~~~~~~~~~~~</pre>
+          <div class="svc-content">
+            <h3 class="h3-display">Sea Freight</h3>
+            <p class="body-p" style="margin-top:0.75rem;">FCL and LCL ocean freight through JNPT Nhava Sheva. Our office is 60 km from India's largest container port. We know JNPT's cutoff schedules, documentation requirements, and the specific places where first-time exporters get caught. Complete export documentation — filed correctly, before the cutoff.</p>
+            <a href="sea-freight.html" class="arrow-link" style="margin-top:1.25rem;display:inline-flex;">Sea Freight details →</a>
+          </div>
+        </div>
+
+        <!-- 04 Customs Clearance -->
+        <div class="svc-block">
+          <span class="svc-num">04</span>
+          <div class="svc-content">
+            <h3 class="h3-display">Customs Clearance</h3>
+            <p class="body-p" style="margin-top:0.75rem;">Documentation that clears on the first attempt. HS code classification verified against your actual product. Shipping bill and Bill of Entry filed on time. Our documentation team runs a pre-submission check on every filing. One documentation mistake at JNPT costs more than a year of logistics fees — we have not caused one since FY23.</p>
+            <a href="customs-clearance.html" class="arrow-link" style="margin-top:1.25rem;display:inline-flex;">Customs Clearance details →</a>
+          </div>
+        </div>
+
+        <!-- 05 Warehousing -->
+        <div class="svc-block">
+          <span class="svc-num">05</span>
+          <div class="svc-content">
+            <h3 class="h3-display">Warehousing</h3>
+            <p class="body-p" style="margin-top:0.75rem;">4,200 sq. ft. of clean, secure storage in Bhiwandi. India's largest logistics hub, 20 km from Mumbai. Short and medium-term storage for goods in transit, bulk inventory, or import clearance. Managed by the same team handling your freight — so there are no handoffs between your storage and your dispatch.</p>
+            <a href="warehousing.html" class="arrow-link" style="margin-top:1.25rem;display:inline-flex;">Warehousing details →</a>
+          </div>
+        </div>
+
+        <!-- 06 Express Delivery -->
+        <div class="svc-block">
+          <span class="svc-num">06</span>
+          <div class="svc-content">
+            <h3 class="h3-display">Express Delivery</h3>
+            <p class="body-p" style="margin-top:0.75rem;">When it has to be there by tomorrow morning. Same-day pickup anywhere in the Mumbai Metropolitan Region. Time-critical consignments coordinated within hours of your call. We have arranged 14-truck dispatches in under 6 hours during Diwali peak. If you need it done urgently, call us directly — don't fill a form.</p>
+            <a href="express-delivery.html" class="arrow-link" style="margin-top:1.25rem;display:inline-flex;">Express Delivery details →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════ DIFFERENTIATORS ═══════════════ -->
+  <section class="bg-white-base section-py">
+    <div class="section-inner">
+      <span class="section-label reveal">Why businesses choose Jainam</span>
+      <h2 class="h2-display reveal d1" style="margin-top:1rem;max-width:38rem;">
+        We are not the largest logistics company in India. Here is why that works in your favour.
+      </h2>
+      <p class="lead-p reveal d2" style="margin-top:1.25rem;max-width:38rem;">
+        Large national players cannot give you what you actually need: a named person who knows your account, answers your calls, and owns your problems. We can — because that is the only way we have ever operated.
+      </p>
+
+      <div class="reveal d3" style="margin-top:3rem;max-width:48rem;">
+
+        <div class="diff-item">
+          <span class="diff-n">1</span>
+          <h3 class="h3-display">One contact. Named. Direct line.</h3>
+          <p class="body-p" style="margin-top:0.625rem;">When you sign with Jainam, you are assigned an account manager. Not a ticket number. Not a customer care queue. A person — with a name and a direct phone number — who knows your business, your routes, your clients, and your compliance requirements. When something happens at 8pm on a Friday, you call that person. They pick up.</p>
+        </div>
+
+        <div class="diff-item">
+          <span class="diff-n">2</span>
+          <h3 class="h3-display">The price we quote is the price you pay.</h3>
+          <p class="body-p" style="margin-top:0.625rem;">Before your cargo moves, we give you a complete rate: freight charge, fuel component, tolls, handling — everything included. That number does not change after delivery. No surcharges on the invoice that weren't on the quote. No "adjustments" you have to argue about. Fixed pricing is not a policy we announce — it is the only way we have ever billed.</p>
+        </div>
+
+        <div class="diff-item">
+          <span class="diff-n">3</span>
+          <h3 class="h3-display">You know where your cargo is. Without asking.</h3>
+          <p class="body-p" style="margin-top:0.625rem;">For all shipments on our owned vehicles: GPS tracking, with location updates sent to your WhatsApp at every major milestone. For partner-carrier shipments: your account manager checks in at every transit point and messages you before you think to ask. If there is a delay — weather, traffic, vehicle issue — you hear from us first.</p>
+        </div>
+
+        <div class="diff-item">
+          <span class="diff-n">4</span>
+          <h3 class="h3-display">Documentation filed right. Before the cutoff.</h3>
+          <p class="body-p" style="margin-top:0.625rem;">Our documentation team reviews every export filing before it leaves our hands. HS codes verified. E-way bills generated before dispatch. Shipping bills submitted a minimum of 48 hours before vessel cutoff at JNPT. For first-time exporters, we walk through every document with you before submission. We have not caused a filing-error demurrage since FY23.</p>
+        </div>
+
+        <div class="diff-item">
+          <span class="diff-n">5</span>
+          <h3 class="h3-display">When something goes wrong, we tell you first — and we fix it.</h3>
+          <p class="body-p" style="margin-top:0.625rem;">No logistics company can promise zero incidents. Any company that does is lying. What we promise is this: if something goes wrong with your shipment, you hear from us before you have to call us. Damage claim filed within 24 hours. Investigation completed within 5 working days. Resolution within 14. We do not blame the carrier, the port, or the weather. We own the outcome.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════ INDUSTRIES ═══════════════ -->
+  <section id="industries" class="bg-surface-alt section-py">
+    <div class="section-inner">
+      <span class="section-label reveal">Who we work with</span>
+      <h2 class="h2-display reveal d1" style="margin-top:1rem;max-width:36rem;">
+        We work with businesses that cannot afford a logistics failure.
+      </h2>
+      <p class="lead-p reveal d2" style="margin-top:1.25rem;max-width:40rem;">
+        Manufacturing lines that stop without components. Export orders that expire if a container misses its vessel. Retail chains that penalise late deliveries. These are our clients.
+      </p>
+
+      <div class="grid grid-cols-12 gap-4 reveal d3" style="margin-top:3rem;">
+
+        <!-- Row 1: wide cards -->
+        <div class="col-span-12 md:col-span-6 ind-card">
+          <h3 class="h3-display">Manufacturing &amp; Engineering Components</h3>
+          <p class="body-p" style="margin-top:0.625rem;">MIDC pickups, multi-city distribution, FTL capacity for heavy freight. We understand that a missed delivery to an assembly line is not just a logistics problem — it shuts down production. Our account managers have direct contacts with our ground teams at every major MIDC zone in Thane, Ambernath, Dombivli, and Taloja.</p>
+        </div>
+        <div class="col-span-12 md:col-span-6 ind-card">
+          <h3 class="h3-display">Export-Import &amp; Trading</h3>
+          <p class="body-p" style="margin-top:0.625rem;">Ocean freight FCL and LCL, air cargo, customs clearance, and documentation handled under one roof. We work with first-time exporters who need guidance on every document, and with established trading companies who need a forwarder who submits on time and does not need to be chased.</p>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="col-span-12 md:col-span-4 ind-card">
+          <h3 class="h3-display">Pharmaceuticals &amp; Healthcare</h3>
+          <p class="body-p" style="margin-top:0.5rem;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">Temperature-sensitive cargo, clean vehicles, and documentation that satisfies drug inspectors. We have moved 14 full-truck-loads of pharmaceutical goods to 7 cities in 48 hours during Diwali peak — with zero temperature breaches reported.</p>
+        </div>
+        <div class="col-span-12 md:col-span-4 ind-card">
+          <h3 class="h3-display">FMCG &amp; Consumer Goods</h3>
+          <p class="body-p" style="margin-top:0.5rem;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">High-frequency distribution to retailers across Maharashtra. Confirmed ETAs, proof-of-delivery documentation for every consignment, and GST-compliant invoicing. Retail chains have SLA penalties for late deliveries. We treat your delivery window as a commitment, not an estimate.</p>
+        </div>
+        <div class="col-span-12 md:col-span-4 ind-card">
+          <h3 class="h3-display">Textiles &amp; Apparel</h3>
+          <p class="body-p" style="margin-top:0.5rem;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">Bhiwandi to domestic destinations, or to JNPT for export. FCL and LCL ocean freight with full export documentation. Air freight for urgent export orders. We know the Bhiwandi-to-JNPT corridor well — including which cutoffs are rigid and which have flexibility.</p>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="col-span-12 md:col-span-4 ind-card">
+          <h3 class="h3-display">Chemicals</h3>
+          <p class="body-p" style="margin-top:0.5rem;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">Compliant transport for hazardous and non-hazardous chemical cargo. Correct vehicle type arranged for your specific chemical classification. If your cargo has special handling requirements, they go into the booking notes — and they stay there for every subsequent consignment.</p>
+        </div>
+        <div class="col-span-12 md:col-span-4 ind-card">
+          <h3 class="h3-display">Electronics &amp; Technology</h3>
+          <p class="body-p" style="margin-top:0.5rem;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">High-value cargo that cannot be damaged, delayed, or mishandled. Secure vehicles, real-time location updates, and cargo insurance arranged at booking as standard for shipments above ₹1 lakh declared value. Proof-of-delivery with condition notes at every drop point.</p>
+        </div>
+        <div class="col-span-12 md:col-span-4 ind-card">
+          <h3 class="h3-display">Automotive Components</h3>
+          <p class="body-p" style="margin-top:0.5rem;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">Just-in-time delivery to assembly plants where ETAs are not suggestions. We have handled scheduled component deliveries where a 2-hour window is the margin between a functioning production line and a shutdown. If you operate on JIT inventory, your account manager is briefed on your production schedule.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════ HOW IT WORKS ═══════════════ -->
+  <section class="bg-white-base section-py" style="position:relative;overflow:hidden;">
+
+    <!-- ASCII Truck moving through the section -->
+    <pre class="ascii-v ascii-truck-proc" aria-hidden="true">         ________  ________________________________________
+    _____|        ||                                        |
+   |     | JAINAM ||     LOGISTIC SOLUTIONS                 |
+   |_____|________|'________________________________________|
+    (O)  (O)                                      (O)  (O)</pre>
+
+    <div class="section-inner" style="position:relative;z-index:1;">
+      <span class="section-label reveal">The process</span>
+      <h2 class="h2-display reveal d1" style="margin-top:1rem;max-width:38rem;">
+        From your first message to final delivery — exactly what happens.
+      </h2>
+      <p class="lead-p reveal d2" style="margin-top:1.25rem;max-width:38rem;">
+        The fear of switching logistics vendors is almost always about the unknown. Here is every step, in order, so nothing is a surprise.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 reveal d3" style="margin-top:3.5rem;">
+        <div class="proc-step">
+          <p style="font-family:'Outfit',sans-serif;font-weight:800;font-size:2.8rem;color:var(--jainam-blue);opacity:0.35;line-height:1;">01</p>
+          <h3 class="h3-display" style="margin-top:0.75rem;">Tell us what you need to ship.</h3>
+          <p class="body-p" style="margin-top:0.625rem;">Fill the quote form or WhatsApp us directly. We need four things: what you're shipping, where it needs to go, approximate weight and dimensions, and when you need it picked up. That is all.</p>
+        </div>
+        <div class="proc-step">
+          <p style="font-family:'Outfit',sans-serif;font-weight:800;font-size:2.8rem;color:var(--jainam-blue);opacity:0.35;line-height:1;">02</p>
+          <h3 class="h3-display" style="margin-top:0.75rem;">Receive a complete, fixed quote within 2 hours.</h3>
+          <p class="body-p" style="margin-top:0.625rem;">Your account manager comes back with a full quote: mode of transport, total cost with every component itemised, and a realistic transit time. This is the number that appears on your invoice. No surprises.</p>
+        </div>
+        <div class="proc-step">
+          <p style="font-family:'Outfit',sans-serif;font-weight:800;font-size:2.8rem;color:var(--jainam-blue);opacity:0.35;line-height:1;">03</p>
+          <h3 class="h3-display" style="margin-top:0.75rem;">We handle everything from pickup to documentation.</h3>
+          <p class="body-p" style="margin-top:0.625rem;">Vehicle confirmed and communicated to you the evening before. Driver arrives at the scheduled time. Documentation prepared and filed before the cargo moves. Pickup confirmation sent the moment your cargo is collected.</p>
+        </div>
+        <div class="proc-step">
+          <p style="font-family:'Outfit',sans-serif;font-weight:800;font-size:2.8rem;color:var(--jainam-blue);opacity:0.35;line-height:1;">04</p>
+          <h3 class="h3-display" style="margin-top:0.75rem;">Updates without asking. Delivery with proof.</h3>
+          <p class="body-p" style="margin-top:0.625rem;">Location or status update at every major transit point — without having to ask. On delivery, you receive a copy of the proof-of-delivery document the same day. GST-compliant invoice follows within 48 hours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════ TESTIMONIALS ═══════════════ -->
+  <section class="bg-surface-alt section-py">
+    <div class="section-inner">
+      <span class="section-label reveal">From the businesses we work with</span>
+      <h2 class="h2-display reveal d1" style="margin-top:1rem;">The ones who switched. What changed.</h2>
+
+      <div style="margin-top:3.5rem;display:flex;flex-direction:column;gap:3.5rem;max-width:44rem;">
+
+        <div class="reveal">
+          <div class="testi-quote">
+            <p style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-style:italic;line-height:1.78;color:var(--text-secondary);">"We were with the same transporter for four years. Loyalty, familiarity, the whole thing. After two consecutive Diwali seasons where trucks confirmed on Monday didn't show up on Wednesday, we moved every consignment to Jainam. That was 18 months ago. We have not had a single missed pickup since. Not one."</p>
+          </div>
+          <div style="margin-top:1.25rem;padding-left:1.25rem;border-left:3px solid var(--jainam-blue);">
+            <p style="font-family:'Outfit',sans-serif;font-weight:700;font-size:0.9375rem;color:var(--blue-dark);">Rajiv Patkar</p>
+            <p style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.8125rem;color:var(--text-muted);margin-top:0.2rem;">Director — Operations, Engineering Components Manufacturer, Ambernath</p>
+          </div>
+        </div>
+
+        <div class="reveal d1">
+          <div class="testi-quote">
+            <p style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-style:italic;line-height:1.78;color:var(--text-secondary);">"Our first export consignment to a buyer in Germany. Our previous agent filed the shipping bill with the wrong HS code. The container sat at JNPT for 11 days. Demurrage charges came to ₹2.4 lakh. Our German buyer nearly cancelled the relationship. Jainam handled our second consignment. They verified every HS code against our actual product samples before filing. Documents submitted 48 hours before the vessel cutoff. Cleared customs on the first presentation. That consignment is why we have not used anyone else since."</p>
+          </div>
+          <div style="margin-top:1.25rem;padding-left:1.25rem;border-left:3px solid var(--jainam-blue);">
+            <p style="font-family:'Outfit',sans-serif;font-weight:700;font-size:0.9375rem;color:var(--blue-dark);">Meena Desai</p>
+            <p style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.8125rem;color:var(--text-muted);margin-top:0.2rem;">Proprietor, Textile Export House, Bhiwandi</p>
+          </div>
+        </div>
+
+        <div class="reveal d2">
+          <div class="testi-quote">
+            <p style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-style:italic;line-height:1.78;color:var(--text-secondary);">"I manage logistics for a distribution company. My MD does not want to hear about logistics problems — he wants to know they are handled. What I need is one person who picks up the phone when I call, knows our account without me explaining it every time, and tells me when something is wrong before I find out myself. That is what my account manager at Jainam does. I have not had to escalate a single issue to my MD since we moved to them."</p>
+          </div>
+          <div style="margin-top:1.25rem;padding-left:1.25rem;border-left:3px solid var(--jainam-blue);">
+            <p style="font-family:'Outfit',sans-serif;font-weight:700;font-size:0.9375rem;color:var(--blue-dark);">Suneel Khanna</p>
+            <p style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.8125rem;color:var(--text-muted);margin-top:0.2rem;">Supply Chain Manager, FMCG Distribution Company, Navi Mumbai</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════ FAQ ═══════════════ -->
+  <section class="bg-surface-alt section-py">
+    <div class="section-inner">
+      <span class="section-label reveal">Before you decide</span>
+      <h2 class="h2-display reveal d1" style="margin-top:1rem;max-width:36rem;">
+        The questions every serious client asks us. Answered directly.
+      </h2>
+      <p class="lead-p reveal d2" style="margin-top:1.25rem;max-width:38rem;">
+        We have been asked all of these. We would rather you read the answers here than have doubt be the reason you did not reach out.
+      </p>
+
+      <div class="reveal d3" style="margin-top:3rem;max-width:48rem;" id="faq-list">
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span class="faq-qt">What happens if my cargo is damaged in transit?</span>
+            <span class="faq-ic" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-ans-wrap" role="region">
+            <div class="faq-ans-inner">
+              <p class="faq-ans">Report it to your account manager within 24 hours of delivery. Your claim is registered that day — not added to a queue. Our operations team investigates within 5 working days. Resolution and settlement within 14 working days from the date of registration. For all shipments with a declared value above ₹1 lakh, we arrange cargo insurance at the time of booking as standard — so there is actual coverage to claim against, not just a promise. We do not tell you it is the carrier's problem or the driver's fault. It is our problem, and we resolve it.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span class="faq-qt">You are a regional company. Can you actually handle our volume?</span>
+            <span class="faq-ic" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-ans-wrap" role="region">
+            <div class="faq-ans-inner">
+              <p class="faq-ans">Our current clients include manufacturers and distributors shipping between 20 and 150 consignments per month. In October 2024, we confirmed 14 full-truck-loads to 7 cities within 6 hours of a client's call during Diwali peak. Our carrier partner network of 12 companies gives us capacity beyond our owned fleet for high-volume periods. We plan for peak season capacity in advance — and for clients with regular volume above 15 consignments per month, we lock in capacity at the start of each month. If you tell us your volume requirements, we will tell you honestly whether we can meet them — and if the answer is no for a specific route or period, we will say so before you commit, not after.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span class="faq-qt">Are you only strong in Mumbai and Thane, or do you cover the routes I need?</span>
+            <span class="faq-ic" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-ans-wrap" role="region">
+            <div class="faq-ans-inner">
+              <p class="faq-ans">Our primary operational strength is the Mumbai Metropolitan Region: Thane, Kalyan, Bhiwandi, Navi Mumbai, Ambernath, Dombivli, Taloja, Panvel, and CBD Belapur. This is where we have owned vehicles and daily operations. For pan-India surface freight, we work with 12 carrier partners covering Delhi, Pune, Surat, Ahmedabad, Chennai, Bengaluru, Hyderabad, and Kolkata — routes we have run repeatedly and where we know the transit times accurately. Sea freight from JNPT Nhava Sheva. Air cargo from CSIA Mumbai. Tell us your specific routes and we will tell you exactly what our coverage looks like — including transit times and whether we own that leg or run it with a partner.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span class="faq-qt">Every logistics company says transparent pricing. What does that actually mean for you?</span>
+            <span class="faq-ic" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-ans-wrap" role="region">
+            <div class="faq-ans-inner">
+              <p class="faq-ans">It means one thing: the number on your quote is the number on your invoice. We itemise every component before you confirm — freight charge, fuel, tolls, handling — so you see exactly what you are agreeing to. Nothing is added after delivery. No fuel adjustment surcharges that appear post-invoice. No "miscellaneous charges" that require a phone call to understand. If a cost arises that was genuinely outside our control — a port storage charge caused by a vessel delay, for instance — we tell you about it before billing, explain where it came from, and give you the documentation to verify it. We do not adjust invoices unilaterally and ask you to accept it.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span class="faq-qt">We are first-time exporters. Do you actually understand export documentation, or do you outsource it?</span>
+            <span class="faq-ic" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-ans-wrap" role="region">
+            <div class="faq-ans-inner">
+              <p class="faq-ans">Our documentation is handled in-house by two specialists who have been processing export and import filings from Mumbai for a combined 14 years. They handle HS code classification, shipping bill filing, Bill of Entry, coordination with JNPT customs officers, and correspondence with freight lines. For first-time exporters, they walk through every document with you before filing — what each document is, why it is needed, and what happens if it contains an error. One documentation error at JNPT typically generates demurrage charges between ₹1 lakh and ₹4 lakh, depending on how long the container sits. Our documentation team has a pre-submission checklist that has kept our error rate at zero since FY23. We are not outsourcing your documentation to a third party and hoping for the best.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span class="faq-qt">Who exactly will I be dealing with? Will it change every time I call?</span>
+            <span class="faq-ic" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-ans-wrap" role="region">
+            <div class="faq-ans-inner">
+              <p class="faq-ans">When you begin working with Jainam, you are assigned one account manager. Named. With a direct phone number. That person handles your bookings, your updates, your queries, and any issues that arise. They know your account — your regular routes, your cargo specifications, your invoicing preferences, and your clients' delivery requirements — without you having to re-explain it on every call. If your account manager is unavailable, calls go to our Operations Head directly — not to a general helpline. You will never be asked to explain your account to someone who has never heard of your business.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════ FINAL CTA ═══════════════ -->
+  <section id="contact" class="bg-dark-blue section-py">
+    <div class="section-inner">
+      <div class="reveal">
+        <h2 style="font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(1.7rem,3.5vw,2.4rem);line-height:1.1;letter-spacing:-0.02em;color:#fff;max-width:36rem;">
+          Ready to work with a logistics company that owns your shipment — not just moves it?
+        </h2>
+        <p style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.0625rem;color:oklch(80% 0.04 232);margin-top:1rem;max-width:34rem;line-height:1.65;">
+          Tell us what you need to ship. We'll come back with a complete, fixed quote within 2 hours.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 reveal d1" style="margin-top:3rem;">
+
+        <!-- Form -->
+        <div>
+          <p style="font-family:'Outfit',sans-serif;font-weight:600;font-size:1.0625rem;color:#fff;margin-bottom:1.5rem;">Fill this in and we'll get back to you within 2 hours.</p>
+          <form id="quote-form" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="form-label" for="name">Your name *</label>
+                <input type="text" id="name" name="name" class="form-input" placeholder="Rajesh Kumar" required autocomplete="name">
+              </div>
+              <div>
+                <label class="form-label" for="company">Company name *</label>
+                <input type="text" id="company" name="company" class="form-input" placeholder="Acme Industries Pvt. Ltd." required autocomplete="organization">
+              </div>
+              <div>
+                <label class="form-label" for="mobile">Mobile number *</label>
+                <input type="tel" id="mobile" name="mobile" class="form-input" placeholder="+91 98765 43210" required autocomplete="tel">
+              </div>
+              <div>
+                <label class="form-label" for="service">What do you need? *</label>
+                <select id="service" name="service" class="form-input" required>
+                  <option value="" disabled selected>Select a service</option>
+                  <option>Road Freight</option>
+                  <option>Air Cargo</option>
+                  <option>Sea Freight</option>
+                  <option>Customs Clearance</option>
+                  <option>Warehousing</option>
+                  <option>Express Delivery</option>
+                  <option>Not sure yet</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" for="volume">Monthly consignment volume</label>
+                <select id="volume" name="volume" class="form-input">
+                  <option value="" disabled selected>Select range</option>
+                  <option>1–10 consignments</option>
+                  <option>11–30 consignments</option>
+                  <option>31–100 consignments</option>
+                  <option>100+ consignments</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" for="route">From and to *</label>
+                <input type="text" id="route" name="route" class="form-input" placeholder="e.g. Bhiwandi to Ahmedabad" required>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary" style="margin-top:1.25rem;width:100%;justify-content:center;">Send My Requirements →</button>
+          </form>
+          <div id="form-success">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--jainam-blue)" stroke-width="2" style="margin:0 auto 1rem;"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <p style="font-family:'Outfit',sans-serif;font-weight:700;font-size:1.125rem;color:#fff;">Your requirements are with us.</p>
+            <p style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.9375rem;color:oklch(75% 0.05 232);margin-top:0.5rem;line-height:1.65;">Your account manager will call or WhatsApp you within 2 hours. If your requirement is urgent, call us directly: <strong style="color:#fff;">+91 80438 24063</strong></p>
+          </div>
+        </div>
+
+        <!-- Contact details -->
+        <div style="display:flex;flex-direction:column;gap:2rem;">
+          <div>
+            <p style="font-family:'Outfit',sans-serif;font-weight:600;font-size:0.875rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--jainam-blue);margin-bottom:0.625rem;">Prefer to call?</p>
+            <a href="tel:+918043824063" style="font-family:'Outfit',sans-serif;font-weight:700;font-size:1.5rem;color:#fff;text-decoration:none;">+91 80438 24063</a>
+            <p style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.8125rem;color:oklch(65% 0.05 232);margin-top:0.25rem;">Monday to Saturday, 9am to 7pm</p>
+          </div>
+          <div>
+            <p style="font-family:'Outfit',sans-serif;font-weight:600;font-size:0.875rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--jainam-blue);margin-bottom:0.625rem;">WhatsApp</p>
+            <a href="https://wa.me/918043824063?text=Hi%20Jainam%2C%20I%20need%20a%20quote%20for%20logistics.%20Details%3A%20" target="_blank" rel="noopener"
+               style="display:inline-flex;align-items:center;gap:0.625rem;background:#25D366;color:#fff;font-family:'Outfit',sans-serif;font-weight:600;font-size:0.9375rem;padding:0.6rem 1.25rem;border-radius:9999px;text-decoration:none;transition:filter 150ms ease;"
+               class="wa-pulse"
+               onmouseover="this.style.filter='brightness(1.12)'" onmouseout="this.style.filter='none'">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              WhatsApp Us Now
+            </a>
+            <p style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.8125rem;color:oklch(65% 0.05 232);margin-top:0.5rem;">Responses within 2 hours. Monitored until 9pm.</p>
+          </div>
+          <div>
+            <p style="font-family:'Outfit',sans-serif;font-weight:600;font-size:0.875rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--jainam-blue);margin-bottom:0.625rem;">Email</p>
+            <a href="mailto:info@jainamlogistics.com" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;color:#fff;text-decoration:none;font-size:0.9375rem;">info@jainamlogistics.com</a>
+          </div>
+          <div>
+            <p style="font-family:'Outfit',sans-serif;font-weight:600;font-size:0.875rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--jainam-blue);margin-bottom:0.625rem;">Office</p>
+            <address style="font-style:normal;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.875rem;color:oklch(75% 0.04 232);line-height:1.65;">
+              Office No. 1002, 10th Floor<br>
+              Prabhat Centre, Sector 1A<br>
+              CBD Belapur, Navi Mumbai 400614
+            </address>
+            <p style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.8125rem;color:oklch(58% 0.05 232);margin-top:0.5rem;">Monday to Saturday: 9am – 7pm</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="bg-dark-blue" style="border-top:1px solid oklch(26% 0.12 235);">
+    <div class="section-inner" style="padding-top:3.5rem;padding-bottom:3.5rem;">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+        <!-- Company -->
+        <div>
+          <div style="display:inline-block;background:white;padding:5px 10px;border-radius:8px;margin-bottom:4px;">
+            <img src="Screenshot 2026-05-21 131753.png" alt="Jainam Logistic Solutions" style="height:32px;mix-blend-mode:multiply;display:block;" loading="lazy">
+          </div>
+          <address style="font-style:normal;margin-top:1.25rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.8125rem;color:oklch(65% 0.05 232);line-height:1.8;">
+            Office No. 1002, 10th Floor<br>
+            Prabhat Centre, Sector 1A<br>
+            CBD Belapur, Navi Mumbai 400614
+          </address>
+          <p style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:oklch(50% 0.05 232);margin-top:1rem;line-height:1.7;">
+            GST: 27AAECJ8280C1ZJ<br>
+            CIN: U60220MH2020PTC340562
+          </p>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <p style="font-family:'Outfit',sans-serif;font-weight:600;font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--jainam-blue);margin-bottom:1rem;">Services</p>
+          <nav aria-label="Services">
+            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.625rem;">
+              <li><a href="road-freight.html"        style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.875rem;color:oklch(70% 0.05 232);text-decoration:none;transition:color 150ms ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='oklch(70% 0.05 232)'">Road Freight</a></li>
+              <li><a href="air-cargo.html"           style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.875rem;color:oklch(70% 0.05 232);text-decoration:none;transition:color 150ms ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='oklch(70% 0.05 232)'">Air Cargo</a></li>
+              <li><a href="sea-freight.html"         style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.875rem;color:oklch(70% 0.05 232);text-decoration:none;transition:color 150ms ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='oklch(70% 0.05 232)'">Sea Freight</a></li>
+              <li><a href="customs-clearance.html"   style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.875rem;color:oklch(70% 0.05 232);text-decoration:none;transition:color 150ms ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='oklch(70% 0.05 232)'">Customs Clearance</a></li>
+              <li><a href="warehousing.html"         style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.875rem;color:oklch(70% 0.05 232);text-decoration:none;transition:color 150ms ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='oklch(70% 0.05 232)'">Warehousing</a></li>
+              <li><a href="express-delivery.html"    style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.875rem;color:oklch(70% 0.05 232);text-decoration:none;transition:color 150ms ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='oklch(70% 0.05 232)'">Express Delivery</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <!-- Industries -->
+        <div>
+          <p style="font-family:'Outfit',sans-serif;font-weight:600;font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--jainam-blue);margin-bottom:1rem;">Industries</p>
+          <nav aria-label="Industries">
+            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.625rem;">
+              <li><a href="#industries" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.875rem;color:oklch(70% 0.05 232);text-decoration:none;transition:color 150ms ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='oklch(70% 0.05 232)'">Manufacturing</a></li>
+              <li><a href="#industries" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.875rem;color:oklch(70% 0.05 232);text-decoration:none;transition:color 150ms ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='oklch(70% 0.05 232)'">Pharmaceuticals</a></li>
+              <li><a href="#industries" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.875rem;color:oklch(70% 0.05 232);text-decoration:none;transition:color 150ms ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='oklch(70% 0.05 232)'">FMCG &amp; Consumer Goods</a></li>
+              <li><a href="#industries" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.875rem;color:oklch(70% 0.05 232);text-decoration:none;transition:color 150ms ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='oklch(70% 0.05 232)'">Textiles &amp; Apparel</a></li>
+              <li><a href="#industries" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.875rem;color:oklch(70% 0.05 232);text-decoration:none;transition:color 150ms ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='oklch(70% 0.05 232)'">Chemicals</a></li>
+              <li><a href="#industries" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.875rem;color:oklch(70% 0.05 232);text-decoration:none;transition:color 150ms ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='oklch(70% 0.05 232)'">Export-Import</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <p style="font-family:'Outfit',sans-serif;font-weight:600;font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--jainam-blue);margin-bottom:1rem;">Contact</p>
+          <div style="display:flex;flex-direction:column;gap:0.75rem;">
+            <a href="tel:+918043824063" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.875rem;color:oklch(70% 0.05 232);text-decoration:none;">+91 80438 24063</a>
+            <a href="mailto:info@jainamlogistics.com" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.875rem;color:oklch(70% 0.05 232);text-decoration:none;">info@jainamlogistics.com</a>
+            <a href="https://wa.me/918043824063" target="_blank" rel="noopener" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.875rem;color:oklch(70% 0.05 232);text-decoration:none;">WhatsApp Us</a>
+            <p style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.8125rem;color:oklch(50% 0.05 232);line-height:1.6;">Mon–Sat: 9am–7pm<br>WhatsApp until 9pm</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <div style="margin-top:3rem;padding-top:1.5rem;border-top:1px solid oklch(22% 0.10 235);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:center;">
+        <p style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:oklch(45% 0.05 232);">
+          © 2025 Jainam Logistic Solutions Private Limited. All rights reserved.
+        </p>
+        <p style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:oklch(38% 0.05 232);">
+          CIN: U60220MH2020PTC340562 · GST: 27AAECJ8280C1ZJ
+        </p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════ JAVASCRIPT ═══════════════ -->
+  <script>
+    /* ── NAV SCROLL ─────────────────────────────────────────────── */
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    /* ── MOBILE MENU ────────────────────────────────────────────── */
+    const hamburger  = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileClose = document.getElementById('mobile-close');
+
+    function openMenu() {
+      mobileMenu.classList.add('open');
+      hamburger.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.contains('open') ? closeMenu() : openMenu();
+    });
+    mobileClose.addEventListener('click', closeMenu);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+
+    /* ── FAQ ACCORDION ──────────────────────────────────────────── */
+    document.querySelectorAll('.faq-item').forEach(item => {
+      const btn = item.querySelector('.faq-q');
+      btn.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        // Close all
+        document.querySelectorAll('.faq-item.open').forEach(openItem => {
+          openItem.classList.remove('open');
+          openItem.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+        });
+        // Open clicked (if was closed)
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    /* ── SCROLL REVEAL ──────────────────────────────────────────── */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    /* ── NUMBER COUNTUP ─────────────────────────────────────────── */
+    function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+    function animateCountUp(el) {
+      const target  = parseFloat(el.dataset.target);
+      const suffix  = el.dataset.suffix  || '';
+      const prefix  = el.dataset.prefix  || '';
+      const type    = el.dataset.type    || 'int';
+      const dur     = 1300;
+      const start   = Date.now();
+
+      function tick() {
+        const elapsed  = Date.now() - start;
+        const progress = Math.min(elapsed / dur, 1);
+        const eased    = easeOutCubic(progress);
+        const current  = target * eased;
+
+        if (type === 'float') {
+          el.textContent = prefix + current.toFixed(1) + suffix;
+        } else {
+          el.textContent = prefix + Math.floor(current).toLocaleString('en-IN') + suffix;
+        }
+
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // Observe trust bar
+    let trustFired = false;
+
+    const trustBar = document.getElementById('trust-bar');
+
+    const countObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        if (entry.target === trustBar && !trustFired) {
+          trustFired = true;
+          trustBar.querySelectorAll('[data-target]').forEach(animateCountUp);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    if (trustBar) countObserver.observe(trustBar);
+
+    /* ── FORM SUBMISSION ────────────────────────────────────────── */
+    const form = document.getElementById('quote-form');
+    const formSuccess = document.getElementById('form-success');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Basic validation
+      const required = form.querySelectorAll('[required]');
+      let valid = true;
+      required.forEach(field => {
+        if (!field.value.trim()) {
+          field.style.borderColor = 'oklch(55% 0.20 25)';
+          valid = false;
+        } else {
+          field.style.borderColor = '';
+        }
+      });
+
+      if (!valid) {
+        form.querySelector('[required]:invalid, [required][value=""]')?.focus();
+        return;
+      }
+
+      // Show success
+      form.style.display = 'none';
+      formSuccess.style.display = 'block';
+    });
+
+    /* ── PREFERS-REDUCED-MOTION: disable countup ────────────────── */
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // Static values already in HTML — countup won't run
+      countObserver.disconnect();
+    }
+
+    /* ── TREE TRAIL PARALLAX ────────────────────────────────────── */
+    (function () {
+      const trail    = document.getElementById('tree-trail');
+      const trailMov = document.getElementById('tree-trail-move');
+      const heroSec  = document.getElementById('hero-section');
+      const ctaSec   = document.getElementById('contact');
+      if (!trail || !trailMov || !heroSec) return;
+
+      let raf = null;
+
+      function tick() {
+        raf = null;
+        const scrollY = window.scrollY;
+        const heroH   = heroSec.offsetHeight;
+        const vh      = window.innerHeight;
+        const ctaTop  = ctaSec ? ctaSec.getBoundingClientRect().top + scrollY : document.body.scrollHeight;
+
+        // ── Fade in: starts at 60% of hero height, fully opaque by 100%
+        const fadeInRaw = (scrollY - heroH * 0.6) / (heroH * 0.4);
+        let opacity = Math.max(0, Math.min(fadeInRaw, 1)) * 0.10;
+
+        // ── Fade out: starts 1.4×vh before CTA, gone at 0.3×vh before CTA
+        const fadeOutStart = ctaTop - vh * 1.4;
+        const fadeOutEnd   = ctaTop - vh * 0.3;
+        if (scrollY > fadeOutStart) {
+          const fadeOutRaw = (scrollY - fadeOutStart) / (fadeOutEnd - fadeOutStart);
+          opacity *= 1 - Math.max(0, Math.min(fadeOutRaw, 1));
+        }
+
+        trail.style.opacity = opacity;
+
+        // ── Parallax: tree drifts upward at 0.22× scroll speed
+        trailMov.style.transform = `translateY(${-(scrollY * 0.22)}px)`;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!raf) raf = requestAnimationFrame(tick);
+      }, { passive: true });
+
+      tick(); // init state
+    })();
+  </script>
+
+</body>
+</html>
